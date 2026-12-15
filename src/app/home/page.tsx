@@ -15,6 +15,7 @@ import type { UserProfile, RelapseLog, CravingLog } from '@/types'
 import StatCard from '@/components/StatCard'
 import SOSButton from '@/components/SOSButton'
 import BottomNav from '@/components/BottomNav'
+import Credit from '@/components/Credit'
 import RelapseModal from '@/components/RelapseModal'
 import { Clock, DollarSign, CigaretteOff, BookOpen, TrendingUp } from 'lucide-react'
 import Link from 'next/link'
@@ -246,6 +247,8 @@ export default function HomePage() {
         <p className="text-[#64748B] text-xs text-center pb-2">
           Melhorias comuns após parar de fumar variam por pessoa. Consulte um profissional de saúde.
         </p>
+
+        <Credit />
       </div>
 
       {/* Relapse modal overlay */}

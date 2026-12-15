@@ -9,6 +9,7 @@ import type { UserProfile } from '@/types'
 import clsx from 'clsx'
 import { ChevronRight, ChevronLeft, Leaf, Wallet, HeartPulse, Cigarette } from 'lucide-react'
 import { formatCurrency } from '@/lib/stats'
+import Credit from '@/components/Credit'
 
 // ─── Steps ───────────────────────────────────────────────────
 
@@ -525,6 +526,8 @@ export default function OnboardingPage() {
           </div>
         )}
       </div>
+
+      {!showProgress && <Credit className="mb-4" />}
     </div>
   )
 }
