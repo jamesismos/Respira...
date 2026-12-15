@@ -9,6 +9,7 @@ import { defaultTriggers, quitReasons } from '@/data/triggers'
 import { formatDateTimeLocal, parseDateTimeLocal } from '@/lib/dates'
 import BottomNav from '@/components/BottomNav'
 import BackupControls from '@/components/BackupControls'
+import InstallApp from '@/components/InstallApp'
 import NotificationSettings from '@/components/NotificationSettings'
 import { Settings, Heart, AlertTriangle, ChevronRight, User, ExternalLink, HeartHandshake } from 'lucide-react'
 
@@ -124,6 +125,8 @@ export default function SettingsPage() {
           <Settings size={20} className="text-[#38BDF8]" />
           <h1 className="text-xl font-bold text-[#F8FAFC]">Configurações</h1>
         </div>
+
+        <InstallApp />
 
         <div className="glass-card overflow-hidden">
           <div className="p-4 border-b border-[rgba(56,189,248,0.15)] flex justify-between items-center bg-[#162230]/50">

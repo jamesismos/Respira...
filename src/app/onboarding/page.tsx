@@ -9,6 +9,7 @@ import type { UserProfile } from '@/types'
 import clsx from 'clsx'
 import { ChevronRight, ChevronLeft, Leaf, Wallet, HeartPulse, Cigarette } from 'lucide-react'
 import { formatCurrency } from '@/lib/stats'
+import InstallApp from '@/components/InstallApp'
 import Credit from '@/components/Credit'
 
 // ─── Steps ───────────────────────────────────────────────────
@@ -183,6 +184,7 @@ export default function OnboardingPage() {
               >
                 Começar
               </button>
+              <InstallApp />
               <p className="text-center text-[#64748B] text-xs">
                 Sem conta. Seus registros pessoais ficam no dispositivo. O app registra visualizações de páginas via Vercel Analytics.
               </p>

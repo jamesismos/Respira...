@@ -12,6 +12,13 @@ describe('PWA manifest', () => {
     expect(manifest.icons.some(icon => icon.sizes === '512x512')).toBe(true)
     expect('screenshots' in manifest).toBe(false)
   })
+
+  it('declara cada ícone com o tamanho que o arquivo tem de verdade', () => {
+    for (const icon of manifest.icons) {
+      const png = readFileSync(join(process.cwd(), 'public', icon.src))
+      expect(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`).toBe(icon.sizes)
+    }
+  })
 })
 
 describe('recursos PWA', () => {
