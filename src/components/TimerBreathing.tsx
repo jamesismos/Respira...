@@ -101,23 +101,21 @@ export default function TimerBreathing({ totalSeconds = 180, onComplete }: Timer
   }
 
   return (
-    <div className="flex w-full flex-col items-center gap-5">
+    <div className="flex w-full flex-col items-center gap-3">
       <div className="text-center">
         <p className="text-sm font-medium tracking-wide text-[#A7B4C2]">RESPIRAÇÃO GUIADA</p>
         <p className="mt-1 text-xs text-[#64748B]">Siga a esfera. Sem pressa.</p>
       </div>
 
-      <div className="relative flex h-64 w-64 items-center justify-center" aria-label="Animação de respiração guiada">
+      <div className="respira-anel relative flex items-center justify-center" aria-label="Animação de respiração guiada">
         <div
           aria-hidden="true"
-          className="respira-breathing-halo pointer-events-none absolute h-44 w-44 rounded-full"
+          className="respira-breathing-halo pointer-events-none absolute h-[69%] w-[69%] rounded-full"
           style={animationStyle}
         />
 
         <svg
-          className="absolute inset-2 -rotate-90"
-          width="240"
-          height="240"
+          className="absolute inset-[3%] h-[94%] w-[94%] -rotate-90"
           viewBox="0 0 240 240"
           aria-hidden="true"
         >
@@ -145,7 +143,7 @@ export default function TimerBreathing({ totalSeconds = 180, onComplete }: Timer
 
         <div
           data-testid="breathing-orb"
-          className="respira-breathing-orb relative flex h-36 w-36 flex-col items-center justify-center rounded-full border border-[#38BDF8]/30 bg-gradient-to-br from-[#38BDF8]/20 to-[#34D399]/20"
+          className="respira-breathing-orb relative flex h-[56%] w-[56%] flex-col items-center justify-center rounded-full border border-[#38BDF8]/30 bg-gradient-to-br from-[#38BDF8]/20 to-[#34D399]/20"
           style={animationStyle}
         >
           <span className="text-3xl font-semibold tabular-nums tracking-tight text-[#F8FAFC]">{timeLabel}</span>

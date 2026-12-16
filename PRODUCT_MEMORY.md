@@ -6,6 +6,14 @@
 
 ---
 
+## Decisão 16/12/2026: Início em uma tela só
+- **O quê:** a tela Início cabe inteira no celular, sem rolar; o SOS ocupa o espaço que sobra e encolhe em tela baixa.
+- **Por quê:** pedido do James; no celular pequeno a barra de baixo cobria a economia e as ações. Referência: painel de visão rápida do app Quit Tracker.
+- **Regra:** coisa nova no Início só entra se couber em 360×740 sem rolar; o resto vai para Progresso ou Config.
+- **Status:** feito.
+
+---
+
 ## O que é o Respira
 
 App local, privado e open source para ajudar uma pessoa a parar de fumar.

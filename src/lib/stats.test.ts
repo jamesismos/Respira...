@@ -27,3 +27,17 @@ describe('cálculos de progresso', () => {
     expect(formatSmokeFreeTime(90061)).toMatchObject({ days: 1, hours: 1, minutes: 1, secs: 1 })
   })
 })
+
+import { nextSavingsMilestone } from './stats'
+describe('próxima conquista da tela inicial', () => {
+  const lista = [{ amount: 10, emoji: 'a', message: '' }, { amount: 50, emoji: 'b', message: '' }]
+  it('mostra a próxima meta, quanto falta e a barra entre a anterior e a próxima', () => {
+    const n = nextSavingsMilestone(30, lista)!
+    expect(n.amount).toBe(50)
+    expect(n.missing).toBe(20)
+    expect(n.pct).toBe(50)
+  })
+  it('some quando todas as conquistas foram alcançadas', () => {
+    expect(nextSavingsMilestone(60, lista)).toBeNull()
+  })
+})

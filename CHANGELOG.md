@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed (2026-12-16, tela única)
+- Início cabe inteiro no celular (testado em 360×740 e 390×844), sem rolar: tempo sem fumar, economia, cigarros evitados, vontades vencidas, barra da próxima conquista, botão SOS e duas ações. Inspirado no painel do Quit Tracker.
+- Saíram do Início os botões repetidos "Estou com vontade" (é o SOS) e "Ver progresso" (está na barra). O crédito foi para Config.
+- SOS e Progresso: menos espaço vazio; o círculo da respiração se ajusta à altura da tela e "Avançar sem timer" não fica mais atrás da barra.
+
 ### Changed (2026-12-16)
 - SOS: o passo de dicas virou "Escolha uma ação para agora" (beber água, mudar de ambiente, andar), com frase de apoio
 - Next.js atualizado para a versão sem as falhas de segurança (build local volta a funcionar)
