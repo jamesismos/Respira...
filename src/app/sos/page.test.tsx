@@ -55,4 +55,23 @@ describe('fluxo SOS', () => {
     expect(screen.getByText('Você registrou o que aconteceu.')).toBeTruthy()
     expect(screen.getByText(/Uma recaída não apaga seu esforço/)).toBeTruthy()
   })
+
+  it('deixa escolher uma ação para agora e confirma sem salvar nada a mais', () => {
+    render(<SOSPage />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Avançar sem timer' }))
+    fireEvent.click(screen.getByRole('button', { name: /Continua aqui/ }))
+
+    const agua = screen.getByRole('button', { name: /Beba água/ })
+    expect(agua.getAttribute('aria-pressed')).toBe('false')
+    fireEvent.click(agua)
+    expect(agua.getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('status').textContent).toMatch(/Boa escolha/)
+
+    fireEvent.click(screen.getByRole('button', { name: /Anda um pouco/ }))
+    expect(agua.getAttribute('aria-pressed')).toBe('false')
+    expect(screen.getByRole('status').textContent).toMatch(/Dois minutos/)
+
+    expect(loadAppData().cravingLogs).toHaveLength(0)
+  })
 })

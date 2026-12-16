@@ -16,15 +16,19 @@ import Link from 'next/link'
 type SOSPhase = 'breathing' | 'phrase' | 'tips' | 'log' | 'done'
 
 const tips = [
-  { icon: Droplets, label: 'Beba água', desc: 'Um copo de água agora.' },
-  { icon: Wind, label: 'Muda o ambiente', desc: 'Sai da sala, abre a janela.' },
-  { icon: Footprints, label: 'Anda um pouco', desc: 'Uns 2 minutos é suficiente.' },
-]
+  { id: 'agua', icon: Droplets, label: 'Beba água', desc: 'Um copo de água agora.', confirm: 'Vai lá pegar o copo. Devagar, gole por gole.' },
+  { id: 'ambiente', icon: Wind, label: 'Muda o ambiente', desc: 'Sai da sala, abre a janela.', confirm: 'Levanta e troca de lugar. O corpo ajuda a cabeça.' },
+  { id: 'andar', icon: Footprints, label: 'Anda um pouco', desc: 'Uns 2 minutos é suficiente.', confirm: 'Dois minutos andando. Só isso, sem pressa.' },
+] as const
+
+type TipId = (typeof tips)[number]['id']
 
 export default function SOSPage() {
   const [phase, setPhase] = useState<SOSPhase>('breathing')
   const [outcome, setOutcome] = useState<'resisted' | 'smoked'>('resisted')
   const [saveError, setSaveError] = useState<string | null>(null)
+  const [chosenTip, setChosenTip] = useState<TipId | null>(null)
+  const chosen = tips.find((t) => t.id === chosenTip)
   const [completionPhrase] = useState(
     () => sosCompletionPhrases[Math.floor(Math.random() * sosCompletionPhrases.length)]
   )
@@ -80,7 +84,7 @@ export default function SOSPage() {
             <p className="text-[#A7B4C2] text-xs">
               {phase === 'breathing' && 'Respira. Só isso agora.'}
               {phase === 'phrase' && 'Você está atravessando.'}
-              {phase === 'tips' && 'Muda o ambiente.'}
+              {phase === 'tips' && 'Escolha uma ação para agora.'}
               {phase === 'log' && 'O que ativou isso?'}
               {phase === 'done' && (outcome === 'resisted' ? 'Você conseguiu. 💚' : 'Registro concluído sem julgamento.')}
             </p>
@@ -146,26 +150,40 @@ export default function SOSPage() {
         {phase === 'tips' && (
           <div className="flex-1 flex flex-col px-6 py-6 gap-8 animate-float-up">
             <div className="text-center">
-              <h2 className="text-xl font-bold text-[#F8FAFC]">Muda o estado.</h2>
-              <p className="text-[#A7B4C2] text-sm mt-1">Pequenas ações quebram o ciclo da fissura.</p>
+              <h2 className="text-xl font-bold text-[#F8FAFC]">Escolha uma ação para agora.</h2>
+              <p className="text-[#A7B4C2] text-sm mt-1">Uma só. Pequenas ações quebram o ciclo da fissura.</p>
             </div>
 
-            <div className="flex flex-col gap-3">
-              {tips.map(({ icon: Icon, label, desc }) => (
-                <div
-                  key={label}
-                  className="glass-card p-4 flex items-center gap-4"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#38BDF8]/20 to-[#34D399]/20 flex items-center justify-center shrink-0">
-                    <Icon size={18} className="text-[#38BDF8]" />
-                  </div>
-                  <div>
-                    <p className="text-[#F8FAFC] font-medium text-sm">{label}</p>
-                    <p className="text-[#A7B4C2] text-xs">{desc}</p>
-                  </div>
-                </div>
-              ))}
+            <div className="flex flex-col gap-3" role="group" aria-label="Ações para agora">
+              {tips.map(({ id, icon: Icon, label, desc }) => {
+                const selected = chosenTip === id
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setChosenTip(id)}
+                    className={`glass-card p-4 min-h-[56px] flex items-center gap-4 text-left w-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8] ${
+                      selected ? 'border-[#34D399]/70 bg-[#34D399]/10' : 'active:bg-[#162230]'
+                    }`}
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#38BDF8]/20 to-[#34D399]/20 flex items-center justify-center shrink-0">
+                      {selected ? <CheckCircle size={18} className="text-[#34D399]" /> : <Icon size={18} className="text-[#38BDF8]" />}
+                    </div>
+                    <div>
+                      <p className="text-[#F8FAFC] font-medium text-base">{label}</p>
+                      <p className="text-[#A7B4C2] text-sm">{desc}</p>
+                    </div>
+                  </button>
+                )
+              })}
             </div>
+
+            {chosen && (
+              <p role="status" className="glass-card p-4 text-center text-[#F8FAFC] text-base leading-relaxed border-[rgba(52,211,153,0.3)]">
+                Boa escolha. {chosen.confirm}
+              </p>
+            )}
 
             <div className="flex flex-col gap-3 mt-auto">
               <button

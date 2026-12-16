@@ -142,6 +142,11 @@ Registrar gatilho (opcional)
 "Passei por essa" ← celebração real
 ```
 
+**2026-12-16 — "Escolha uma ação para agora" (Respira#11, status: feito).** O passo água / andar / mudar ambiente
+virou três botões: a pessoa escolhe uma ação e recebe uma frase curta de apoio. A ordem do fluxo não mudou.
+A escolha não é salva (nada de dado novo), não promete resultado e não cobra. Ideia geral vinda do app Lume, sem copiar
+texto, imagem ou código.
+
 ---
 
 ## Arquitetura de dados
