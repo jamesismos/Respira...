@@ -68,3 +68,15 @@ export function formatLargeNumber(n: number): string {
   if (n >= 1000) return `${(n / 1000).toFixed(1)}k`
   return n.toString()
 }
+
+/** Próxima conquista de economia e quanto falta (0 a 100%), para a barra da tela inicial. */
+export function nextSavingsMilestone(
+  saved: number,
+  list: { amount: number; emoji: string; message: string }[],
+): { amount: number; emoji: string; message: string; pct: number; missing: number } | null {
+  const next = list.find(m => m.amount > saved)
+  if (!next) return null
+  const prev = [...list].reverse().find(m => m.amount <= saved)?.amount ?? 0
+  const pct = Math.max(0, Math.min(100, ((saved - prev) / (next.amount - prev)) * 100))
+  return { ...next, pct, missing: next.amount - saved }
+}

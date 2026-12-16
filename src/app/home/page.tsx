@@ -9,15 +9,15 @@ import {
   calculateMoneySaved,
   calculateCigarettesAvoided,
   formatCurrency,
+  nextSavingsMilestone,
 } from '@/lib/stats'
 import { getBestStreakDays } from '@/lib/storage'
 import type { UserProfile, RelapseLog, CravingLog } from '@/types'
-import StatCard from '@/components/StatCard'
 import SOSButton from '@/components/SOSButton'
 import BottomNav from '@/components/BottomNav'
-import Credit from '@/components/Credit'
 import RelapseModal from '@/components/RelapseModal'
-import { Clock, DollarSign, CigaretteOff, BookOpen, TrendingUp } from 'lucide-react'
+import { Clock, DollarSign, CigaretteOff, BookOpen, Trophy, ShieldCheck } from 'lucide-react'
+import { savingsMilestones } from '@/data/milestones'
 import Link from 'next/link'
 
 export default function HomePage() {
@@ -27,6 +27,7 @@ export default function HomePage() {
   const [moneySaved, setMoneySaved] = useState(0)
   const [cigarettesAvoided, setCigarettesAvoided] = useState(0)
   const [bestStreak, setBestStreak] = useState(0)
+  const [cravingLogs, setCravingLogs] = useState<CravingLog[]>([])
   const [showRelapseModal, setShowRelapseModal] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
   const [greeting, setGreeting] = useState('')
@@ -41,6 +42,7 @@ export default function HomePage() {
     setMoneySaved(calculateMoneySaved(p, secs))
     setCigarettesAvoided(calculateCigarettesAvoided(p, secs))
     setBestStreak(getBestStreakDays())
+    setCravingLogs(data.cravingLogs)
   }, [])
 
   useEffect(() => {
@@ -113,142 +115,88 @@ export default function HomePage() {
 
   if (!profile) return null
 
+  const resisted = cravingLogs.filter(l => l.resisted).length
+  const next = nextSavingsMilestone(moneySaved, savingsMilestones)
+
   return (
-    <div className="min-h-screen bg-[#07111A] flex flex-col pb-safe mb-nav">
-      <div className="max-w-md mx-auto w-full px-5 pt-10 flex flex-col gap-6">
+    <div className="bg-[#07111A] min-h-dvh pb-safe">
+      {/* Tela inicial cabe inteira no celular: nada importante abaixo da barra */}
+      <div className="tela-inicio max-w-md mx-auto w-full px-4 pt-4 flex flex-col gap-3">
 
-        {/* Header */}
-        <div className="flex items-center justify-between animate-float-up">
+        <div className="flex items-center justify-between">
           <div>
-            <p className="text-[#A7B4C2] text-sm">{greeting} 👋</p>
-            <h1 className="text-2xl font-bold gradient-text">Respira.</h1>
+            <p className="text-[#A7B4C2] text-sm leading-tight">{greeting}{profile.name ? `, ${profile.name}` : ''}</p>
+            <h1 className="text-xl font-bold gradient-text leading-tight">Respira.</h1>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/icons/logo-192.webp" width={192} height={192} decoding="async"
-            alt="Respira"
-            className="w-10 h-10 rounded-2xl opacity-80"
-          />
-        </div>
-
-        {/* ── TEMPO SEM FUMAR — destaque máximo ── */}
-        <div
-          className="glass-card p-6 flex flex-col items-center gap-2 animate-glow animate-float-up border-[rgba(56,189,248,0.25)]"
-          style={{ animationDelay: '0.1s' }}
-        >
-          <div className="flex items-center gap-2 text-[#A7B4C2] text-xs font-medium uppercase tracking-widest">
-            <Clock size={14} className="text-[#38BDF8]" />
-            Tempo sem fumar
-          </div>
-          <div className="flex items-baseline gap-3 mt-1">
-            {smokeFreeTime.days > 0 && (
-              <div className="text-center">
-                <span className="text-5xl font-black gradient-text tabular-nums">{smokeFreeTime.days}</span>
-                <p className="text-[#A7B4C2] text-xs mt-0.5">dias</p>
-              </div>
-            )}
-            <div className="text-center">
-              <span className={`font-black gradient-text tabular-nums ${smokeFreeTime.days > 0 ? 'text-3xl' : 'text-5xl'}`}>
-                {String(smokeFreeTime.hours).padStart(2, '0')}
-              </span>
-              <p className="text-[#A7B4C2] text-xs mt-0.5">horas</p>
-            </div>
-            <span className="text-[#38BDF8] text-2xl font-light">:</span>
-            <div className="text-center">
-              <span className={`font-black gradient-text tabular-nums ${smokeFreeTime.days > 0 ? 'text-3xl' : 'text-5xl'}`}>
-                {String(smokeFreeTime.minutes).padStart(2, '0')}
-              </span>
-              <p className="text-[#A7B4C2] text-xs mt-0.5">min</p>
-            </div>
-            <span className="text-[#38BDF8] text-2xl font-light">:</span>
-            <div className="text-center">
-              <span className={`font-black text-[#F8FAFC]/60 tabular-nums ${smokeFreeTime.days > 0 ? 'text-2xl' : 'text-4xl'}`}>
-                {String(smokeFreeTime.secs).padStart(2, '0')}
-              </span>
-              <p className="text-[#A7B4C2] text-xs mt-0.5">seg</p>
-            </div>
-          </div>
-          {profile.quitReason && (
-            <p className="text-[#A7B4C2] text-xs text-center mt-1 italic">
-              Motivo: {profile.quitReason}
+          {bestStreak > 0 && (
+            <p className="flex items-center gap-1.5 rounded-full border border-[#FBBF24]/30 bg-[#FBBF24]/10 px-3 py-1.5 text-sm text-[#FBBF24]">
+              <Trophy size={14} aria-hidden="true" /> Melhor: {bestStreak} {bestStreak === 1 ? 'dia' : 'dias'}
             </p>
           )}
         </div>
 
-        {/* ── SOS BUTTON — protagonista ── */}
-        <div className="flex flex-col items-center gap-3 py-2 animate-float-up" style={{ animationDelay: '0.15s' }}>
-          <SOSButton size="xl" />
-          <p className="text-[#A7B4C2] text-sm">Bateu vontade? Toca aqui.</p>
+        {/* ── TEMPO SEM FUMAR ── */}
+        <section aria-label="Tempo sem fumar" className="glass-card px-4 py-3 flex flex-col items-center border-[rgba(56,189,248,0.25)]">
+          <p className="flex items-center gap-2 text-[#A7B4C2] text-xs font-medium uppercase tracking-widest">
+            <Clock size={13} className="text-[#38BDF8]" aria-hidden="true" /> Tempo sem fumar
+          </p>
+          <div className="flex items-baseline gap-2 mt-1 tabular-nums">
+            {smokeFreeTime.days > 0 && (
+              <p className="text-center"><span className="text-4xl font-black gradient-text">{smokeFreeTime.days}</span><span className="block text-[#A7B4C2] text-xs">{smokeFreeTime.days === 1 ? 'dia' : 'dias'}</span></p>
+            )}
+            <p className="text-center"><span className={`font-black gradient-text ${smokeFreeTime.days > 0 ? 'text-2xl' : 'text-4xl'}`}>{String(smokeFreeTime.hours).padStart(2, '0')}</span><span className="block text-[#A7B4C2] text-xs">horas</span></p>
+            <span className="text-[#38BDF8] text-xl" aria-hidden="true">:</span>
+            <p className="text-center"><span className={`font-black gradient-text ${smokeFreeTime.days > 0 ? 'text-2xl' : 'text-4xl'}`}>{String(smokeFreeTime.minutes).padStart(2, '0')}</span><span className="block text-[#A7B4C2] text-xs">min</span></p>
+            <span className="text-[#38BDF8] text-xl" aria-hidden="true">:</span>
+            <p className="text-center"><span className={`font-black text-[#F8FAFC]/60 ${smokeFreeTime.days > 0 ? 'text-xl' : 'text-3xl'}`}>{String(smokeFreeTime.secs).padStart(2, '0')}</span><span className="block text-[#A7B4C2] text-xs">seg</span></p>
+          </div>
+          {profile.quitReason && <p className="text-[#A7B4C2] text-xs italic mt-0.5">Motivo: {profile.quitReason}</p>}
+        </section>
+
+        {/* ── NÚMEROS ── */}
+        <div className="grid grid-cols-3 gap-2">
+          <div className="glass-card px-3 py-2.5">
+            <p className="flex items-center gap-1 text-[#A7B4C2] text-xs"><DollarSign size={12} aria-hidden="true" />Economia</p>
+            <p className="text-base font-bold text-[#34D399] tabular-nums leading-snug">{formatCurrency(moneySaved)}</p>
+          </div>
+          <div className="glass-card px-3 py-2.5">
+            <p className="flex items-center gap-1 text-[#A7B4C2] text-xs"><CigaretteOff size={12} aria-hidden="true" />Evitados</p>
+            <p className="text-base font-bold text-[#F8FAFC] tabular-nums leading-snug">{cigarettesAvoided} <span className="text-xs font-normal text-[#A7B4C2]">cig.</span></p>
+          </div>
+          <div className="glass-card px-3 py-2.5">
+            <p className="flex items-center gap-1 text-[#A7B4C2] text-xs"><ShieldCheck size={12} aria-hidden="true" />Vencidas</p>
+            <p className="text-base font-bold text-[#F8FAFC] tabular-nums leading-snug">{resisted} <span className="text-xs font-normal text-[#A7B4C2]">{resisted === 1 ? 'vontade' : 'vontades'}</span></p>
+          </div>
         </div>
 
-        {/* ── STATS ── */}
-        <div className="grid grid-cols-2 gap-3 animate-float-up" style={{ animationDelay: '0.2s' }}>
-          <StatCard
-            label="Economizado"
-            value={formatCurrency(moneySaved)}
-            icon={<DollarSign size={16} />}
-            highlight
-          />
-          <StatCard
-            label="Cigarros evitados"
-            value={String(cigarettesAvoided)}
-            sub={cigarettesAvoided > 0 ? `${Math.floor(cigarettesAvoided / (profile.cigarettesPerPack || 20))} maços` : 'contando...'}
-            icon={<CigaretteOff size={16} />}
-          />
-        </div>
-
-        {/* Melhor sequência */}
-        {bestStreak > 0 && (
-          <div className="glass-card p-4 flex items-center gap-3 animate-float-up" style={{ animationDelay: '0.25s' }}>
-            <TrendingUp size={18} className="text-[#FBBF24] shrink-0" />
-            <div>
-              <p className="text-[#A7B4C2] text-xs">Melhor sequência</p>
-              <p className="text-[#F8FAFC] font-semibold text-sm">{bestStreak} dias</p>
+        {/* ── PRÓXIMA CONQUISTA ── */}
+        {next && (
+          <div className="glass-card px-3 py-2.5">
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <p className="text-[#A7B4C2]">Próxima conquista: <b className="text-[#F8FAFC]">{formatCurrency(next.amount)}</b> {next.emoji}</p>
+              <p className="text-[#A7B4C2] tabular-nums">faltam {formatCurrency(next.missing)}</p>
+            </div>
+            <div className="mt-1.5 h-2 rounded-full bg-[#162230]" role="progressbar" aria-label="Próxima conquista" aria-valuenow={Math.round(next.pct)} aria-valuemin={0} aria-valuemax={100}>
+              <div className="h-2 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#34D399]" style={{ width: `${next.pct}%` }} />
             </div>
           </div>
         )}
 
-        {/* ── AÇÕES RÁPIDAS ── */}
-        <div className="flex flex-col gap-2 animate-float-up" style={{ animationDelay: '0.3s' }}>
-          <p className="text-[#A7B4C2] text-xs font-medium uppercase tracking-wide">Ações rápidas</p>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              id="btn-log-craving"
-              onClick={() => router.push('/sos')}
-              className="py-3.5 px-4 rounded-xl bg-[#0F1B24] border border-[rgba(56,189,248,0.15)] text-[#F8FAFC] text-sm font-medium text-left flex items-center gap-2 active:bg-[#162230] transition-colors"
-            >
-              💨 Estou com vontade
-            </button>
-            <button
-              id="btn-report-relapse"
-              onClick={() => { setSaveError(null); setShowRelapseModal(true) }}
-              className="py-3.5 px-4 rounded-xl bg-[#0F1B24] border border-[rgba(251,113,133,0.15)] text-[#FB7185] text-sm font-medium text-left flex items-center gap-2 active:bg-[#1a1520] transition-colors"
-            >
-              🌿 Fumei agora
-            </button>
-            <Link
-              href="/triggers"
-              id="btn-log-trigger"
-              className="py-3.5 px-4 rounded-xl bg-[#0F1B24] border border-[rgba(56,189,248,0.15)] text-[#F8FAFC] text-sm font-medium text-left flex items-center gap-2 active:bg-[#162230] transition-colors"
-            >
-              <BookOpen size={15} className="text-[#38BDF8]" /> Registrar gatilho
-            </Link>
-            <Link
-              href="/progress"
-              id="btn-see-progress"
-              className="py-3.5 px-4 rounded-xl bg-[#0F1B24] border border-[rgba(52,211,153,0.15)] text-[#F8FAFC] text-sm font-medium text-left flex items-center gap-2 active:bg-[#0f1a14] transition-colors"
-            >
-              <TrendingUp size={15} className="text-[#34D399]" /> Ver progresso
-            </Link>
-          </div>
+        {/* ── SOS: ocupa o espaço que sobrar ── */}
+        <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-2">
+          <SOSButton size="fit" />
+          <p className="text-[#A7B4C2] text-sm">Bateu vontade? Toca aqui.</p>
         </div>
 
-        {/* Saúde disclaimer */}
-        <p className="text-[#64748B] text-xs text-center pb-2">
-          Melhorias comuns após parar de fumar variam por pessoa. Consulte um profissional de saúde.
-        </p>
-
-        <Credit />
+        {/* ── AÇÕES RÁPIDAS ── */}
+        <div className="grid grid-cols-2 gap-2">
+          <button id="btn-report-relapse" onClick={() => { setSaveError(null); setShowRelapseModal(true) }} className="min-h-11 px-3 rounded-xl bg-[#0F1B24] border border-[rgba(251,113,133,0.2)] text-[#FB7185] text-sm font-medium text-left flex items-center gap-2 active:bg-[#1a1520]">
+            🌿 Fumei agora
+          </button>
+          <Link href="/triggers" id="btn-log-trigger" className="min-h-11 px-3 rounded-xl bg-[#0F1B24] border border-[rgba(56,189,248,0.15)] text-[#F8FAFC] text-sm font-medium flex items-center gap-2 active:bg-[#162230]">
+            <BookOpen size={15} className="text-[#38BDF8]" aria-hidden="true" /> Registrar gatilho
+          </Link>
+        </div>
       </div>
 
       {/* Relapse modal overlay */}

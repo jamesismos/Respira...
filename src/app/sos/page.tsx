@@ -71,11 +71,11 @@ export default function SOSPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#07111A] flex flex-col pb-safe mb-nav">
+    <div className="min-h-dvh bg-[#07111A] flex flex-col pb-safe mb-nav-curta">
       <div className="max-w-md mx-auto w-full flex flex-col flex-1">
 
         {/* Header */}
-        <div className="flex items-center gap-3 px-5 pt-8 pb-4">
+        <div className="flex items-center gap-3 px-5 pt-4 pb-2">
           <Link href="/home" id="btn-sos-back" className="w-10 h-10 flex items-center justify-center rounded-xl bg-[#0F1B24] border border-[rgba(56,189,248,0.15)]">
             <ArrowLeft size={18} className="text-[#A7B4C2]" />
           </Link>
@@ -95,7 +95,7 @@ export default function SOSPage() {
 
         {/* ── FASE: BREATHING ── */}
         {phase === 'breathing' && (
-          <div className="flex-1 flex flex-col items-center justify-center px-6 gap-8 animate-float-up">
+          <div className="flex-1 flex flex-col items-center justify-center px-6 gap-3 animate-float-up">
             <div className="text-center">
               <p className="text-[#A7B4C2] text-sm leading-relaxed">
                 Você não precisa vencer a vida inteira agora.

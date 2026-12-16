@@ -8,6 +8,7 @@ import type { UserProfile } from '@/types'
 import { defaultTriggers, quitReasons } from '@/data/triggers'
 import { formatDateTimeLocal, parseDateTimeLocal } from '@/lib/dates'
 import BottomNav from '@/components/BottomNav'
+import Credit from '@/components/Credit'
 import BackupControls from '@/components/BackupControls'
 import InstallApp from '@/components/InstallApp'
 import NotificationSettings from '@/components/NotificationSettings'
@@ -284,6 +285,7 @@ export default function SettingsPage() {
               </div>
             </div>
           )}
+          <Credit />
         </div>
       </div>
       <BottomNav />

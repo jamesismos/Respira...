@@ -88,8 +88,8 @@ export default function ProgressPage() {
   const maxBar = Math.max(...last14Days.map(d => d.resisted + d.relapsed), 1)
 
   return (
-    <div className="min-h-screen bg-[#07111A] flex flex-col pb-safe mb-nav">
-      <div className="max-w-md mx-auto w-full px-5 pt-10 flex flex-col gap-6">
+    <div className="min-h-dvh bg-[#07111A] flex flex-col pb-safe mb-nav-curta">
+      <div className="max-w-md mx-auto w-full px-4 pt-4 flex flex-col gap-3">
 
         {/* Header */}
         <div className="flex items-center gap-2 animate-float-up">
@@ -98,7 +98,7 @@ export default function ProgressPage() {
         </div>
 
         {/* Sequência */}
-        <div className="glass-card p-5 flex justify-between items-center border-[rgba(56,189,248,0.25)] animate-float-up" style={{ animationDelay: '0.05s' }}>
+        <div className="glass-card p-4 flex justify-between items-center border-[rgba(56,189,248,0.25)] animate-float-up" style={{ animationDelay: '0.05s' }}>
           <div>
             <p className="text-[#A7B4C2] text-xs font-medium uppercase tracking-wide">Sequência atual</p>
             <p className="text-4xl font-black gradient-text">{stats.currentStreak}</p>
@@ -142,7 +142,7 @@ export default function ProgressPage() {
 
         {/* Gráfico últimos 14 dias */}
         {last14Days.some(d => d.resisted + d.relapsed > 0) && (
-          <div className="glass-card p-5 animate-float-up" style={{ animationDelay: '0.15s' }}>
+          <div className="glass-card p-4 animate-float-up" style={{ animationDelay: '0.15s' }}>
             <p className="text-[#A7B4C2] text-xs font-medium uppercase tracking-wide mb-4">Últimos 14 dias</p>
             <div className="flex items-end gap-1 h-20">
               {last14Days.map((d, i) => {
@@ -183,7 +183,7 @@ export default function ProgressPage() {
 
         {/* Top gatilhos */}
         {topTriggers.length > 0 && (
-          <div className="glass-card p-5 animate-float-up" style={{ animationDelay: '0.2s' }}>
+          <div className="glass-card p-4 animate-float-up" style={{ animationDelay: '0.2s' }}>
             <div className="flex items-center gap-2 mb-4">
               <Target size={16} className="text-[#FBBF24]" />
               <p className="text-[#A7B4C2] text-xs font-medium uppercase tracking-wide">Gatilhos mais frequentes</p>
