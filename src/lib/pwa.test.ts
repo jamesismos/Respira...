@@ -33,6 +33,15 @@ describe('recursos PWA', () => {
     expect(existsSync(join(process.cwd(), 'src', 'app', 'offline', 'page.tsx'))).toBe(true)
   })
 
+  it('as telas usam o logo leve, não o ícone de 1 MB (deixava a abertura lenta)', () => {
+    const logo = readFileSync(join(process.cwd(), 'public', 'icons', 'logo-192.webp'))
+    expect(logo.length).toBeLessThan(20000)
+    for (const tela of ['page.tsx', 'home/page.tsx', 'onboarding/page.tsx']) {
+      const codigo = readFileSync(join(process.cwd(), 'src', 'app', tela), 'utf8')
+      expect(codigo).not.toContain('respira_app_icon.png')
+    }
+  })
+
   it('configura service worker com fallback offline e clique seguro da notificação', () => {
     const worker = readFileSync(join(process.cwd(), 'src', 'app', 'sw.ts'), 'utf8')
     const config = readFileSync(join(process.cwd(), 'next.config.ts'), 'utf8')
