@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { getStorageError, loadAppData, saveProfile, clearAppData } from '@/lib/storage'
+import { formatCurrency } from '@/lib/stats'
 import type { UserProfile } from '@/types'
 import { defaultTriggers, quitReasons } from '@/data/triggers'
 import { formatDateTimeLocal, parseDateTimeLocal } from '@/lib/dates'
@@ -154,7 +155,7 @@ export default function SettingsPage() {
               </div>
               <div className="flex justify-between gap-4">
                 <span className="text-[#A7B4C2] text-sm">Preço do maço</span>
-                <span className="text-[#F8FAFC] font-medium">R$ {profile.packPrice.toFixed(2)}</span>
+                <span className="text-[#F8FAFC] font-medium">{formatCurrency(profile.packPrice)}</span>
               </div>
               <div className="flex justify-between gap-4">
                 <span className="text-[#A7B4C2] text-sm">Cigarros no maço</span>

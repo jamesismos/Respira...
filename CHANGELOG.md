@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed (2026-12-16, valores em R$)
+- Valores em reais não estouram mais a caixa no onboarding, no Início e no Progresso; o preço do maço em Config usa vírgula (R$ 10,00).
+- O onboarding não cita mais o Vercel Analytics.
+
 ### Changed (2026-12-16, tela única)
 - Início cabe inteiro no celular (testado em 360×740 e 390×844), sem rolar: tempo sem fumar, economia, cigarros evitados, vontades vencidas, barra da próxima conquista, botão SOS e duas ações. Inspirado no painel do Quit Tracker.
 - Saíram do Início os botões repetidos "Estou com vontade" (é o SOS) e "Ver progresso" (está na barra). O crédito foi para Config.

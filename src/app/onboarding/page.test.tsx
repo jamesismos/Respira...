@@ -27,6 +27,8 @@ describe('onboarding', () => {
     expect(screen.getByRole('heading', { name: 'O que é o Respira?' })).toBeDefined()
     expect(screen.getByText('R$ 150,00')).toBeDefined()
     expect(screen.getByText('R$ 1.825,00')).toBeDefined()
+    expect(screen.getByText('R$ 1.825,00').className).toContain('whitespace-nowrap')
+    expect(screen.queryByText(/Vercel|Analytics/)).toBeNull()
     expect(screen.getByText('3.650 cigarros por ano')).toBeDefined()
     expect(screen.queryByRole('button', { name: 'Pular' })).toBeNull()
 

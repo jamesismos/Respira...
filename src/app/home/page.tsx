@@ -154,16 +154,16 @@ export default function HomePage() {
         </section>
 
         {/* ── NÚMEROS ── */}
-        <div className="grid grid-cols-3 gap-2">
-          <div className="glass-card px-3 py-2.5">
+        <div className="flex gap-2">
+          <div className="glass-card shrink-0 px-2.5 py-2.5">
             <p className="flex items-center gap-1 text-[#A7B4C2] text-xs"><DollarSign size={12} aria-hidden="true" />Economia</p>
-            <p className="text-base font-bold text-[#34D399] tabular-nums leading-snug">{formatCurrency(moneySaved)}</p>
+            <p className="text-base font-bold text-[#34D399] tabular-nums leading-snug whitespace-nowrap">{formatCurrency(moneySaved)}</p>
           </div>
-          <div className="glass-card px-3 py-2.5">
+          <div className="glass-card flex-1 min-w-0 px-2.5 py-2.5">
             <p className="flex items-center gap-1 text-[#A7B4C2] text-xs"><CigaretteOff size={12} aria-hidden="true" />Evitados</p>
             <p className="text-base font-bold text-[#F8FAFC] tabular-nums leading-snug">{cigarettesAvoided} <span className="text-xs font-normal text-[#A7B4C2]">cig.</span></p>
           </div>
-          <div className="glass-card px-3 py-2.5">
+          <div className="glass-card flex-1 min-w-0 px-2.5 py-2.5">
             <p className="flex items-center gap-1 text-[#A7B4C2] text-xs"><ShieldCheck size={12} aria-hidden="true" />Vencidas</p>
             <p className="text-base font-bold text-[#F8FAFC] tabular-nums leading-snug">{resisted} <span className="text-xs font-normal text-[#A7B4C2]">{resisted === 1 ? 'vontade' : 'vontades'}</span></p>
           </div>
@@ -173,8 +173,8 @@ export default function HomePage() {
         {next && (
           <div className="glass-card px-3 py-2.5">
             <div className="flex items-center justify-between gap-2 text-xs">
-              <p className="text-[#A7B4C2]">Próxima conquista: <b className="text-[#F8FAFC]">{formatCurrency(next.amount)}</b> {next.emoji}</p>
-              <p className="text-[#A7B4C2] tabular-nums">faltam {formatCurrency(next.missing)}</p>
+              <p className="text-[#A7B4C2]">Próxima meta: <b className="text-[#F8FAFC]">{formatCurrency(next.amount)}</b> {next.emoji}</p>
+              <p className="text-[#A7B4C2] tabular-nums whitespace-nowrap">faltam {formatCurrency(next.missing)}</p>
             </div>
             <div className="mt-1.5 h-2 rounded-full bg-[#162230]" role="progressbar" aria-label="Próxima conquista" aria-valuenow={Math.round(next.pct)} aria-valuemin={0} aria-valuemax={100}>
               <div className="h-2 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#34D399]" style={{ width: `${next.pct}%` }} />

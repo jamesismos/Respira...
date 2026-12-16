@@ -186,7 +186,7 @@ export default function OnboardingPage() {
               </button>
               <InstallApp />
               <p className="text-center text-[#64748B] text-xs">
-                Sem conta. Seus registros pessoais ficam no dispositivo. O app registra visualizações de páginas via Vercel Analytics.
+                Sem conta. Seus registros pessoais ficam no dispositivo.
               </p>
             </div>
           </div>
@@ -457,14 +457,14 @@ export default function OnboardingPage() {
                 <Wallet size={18} className="text-[#38BDF8]" />
                 <h3 className="text-[#F8FAFC] font-semibold">Quanto esse hábito representa no bolso</h3>
               </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-xl bg-[#07111A]/70 p-3">
-                  <p className="text-[#A7B4C2] text-xs">Em 30 dias</p>
-                  <p className="text-2xl font-bold text-[#F8FAFC] mt-1">{formatCurrency(monthlySmokingCost)}</p>
+              <div className="flex flex-col gap-2">
+                <div className="rounded-xl bg-[#07111A]/70 px-4 py-3 flex flex-wrap items-baseline justify-between gap-x-3">
+                  <p className="text-[#A7B4C2] text-sm">Em 30 dias</p>
+                  <p className="text-xl font-bold text-[#F8FAFC] tabular-nums whitespace-nowrap">{formatCurrency(monthlySmokingCost)}</p>
                 </div>
-                <div className="rounded-xl bg-[#07111A]/70 p-3">
-                  <p className="text-[#A7B4C2] text-xs">Em um ano</p>
-                  <p className="text-2xl font-bold text-[#F8FAFC] mt-1">{formatCurrency(annualSmokingCost)}</p>
+                <div className="rounded-xl bg-[#07111A]/70 px-4 py-3 flex flex-wrap items-baseline justify-between gap-x-3">
+                  <p className="text-[#A7B4C2] text-sm">Em um ano</p>
+                  <p className="text-xl font-bold text-[#F8FAFC] tabular-nums whitespace-nowrap">{formatCurrency(annualSmokingCost)}</p>
                 </div>
               </div>
               <p className="text-[#64748B] text-xs mt-3">
@@ -504,7 +504,7 @@ export default function OnboardingPage() {
               <p className="text-[#A7B4C2] text-sm leading-relaxed mt-1">
                 Você poderá acompanhar o tempo sem fumar, o dinheiro economizado e os cigarros evitados.
                 Quando a vontade aparecer, terá o SOS para atravessar aquele momento. Seus registros
-                pessoais continuam salvos no seu dispositivo. Para entender o uso do app, o Vercel Analytics registra visualizações de páginas; seus dados de tabagismo não são enviados.
+                pessoais continuam salvos no seu dispositivo.
               </p>
               {form.quitReason && (
                 <p className="text-[#34D399] text-xs mt-3">

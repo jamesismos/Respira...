@@ -6,6 +6,14 @@
 
 ---
 
+## Decisão 16/12/2026: onboarding sem texto técnico de Analytics
+- **O quê:** as telas do onboarding não citam mais o Vercel Analytics; dizem só que os registros pessoais ficam no dispositivo.
+- **Por quê:** pedido do James; nome de ferramenta não interessa a quem está parando de fumar.
+- **O que não mudou:** o Analytics continua só com visualizações de página, e a explicação completa fica na seção Privacidade do README.
+- **Status:** feito.
+
+---
+
 ## Decisão 16/12/2026: Início em uma tela só
 - **O quê:** a tela Início cabe inteira no celular, sem rolar; o SOS ocupa o espaço que sobra e encolhe em tela baixa.
 - **Por quê:** pedido do James; no celular pequeno a barra de baixo cobria a economia e as ações. Referência: painel de visão rápida do app Quit Tracker.
@@ -40,7 +48,7 @@ Qualquer feature, copia ou decisão de produto deve ser avaliada contra esses qu
 - Nunca tela vermelha, nunca "você perdeu", nunca contador zerado com drama.
 - Nunca prometer cura nem resultado médico individual.
 - Nunca exibir doação em momentos vulneráveis (SOS, recaída, fissura).
-- Transparência: informar que visualizações de página e métricas de tráfego são enviadas ao Vercel Analytics; nomes de rotas podem revelar o uso de um app de cessação do tabagismo.
+- Transparência: informar no README (não no onboarding) que visualizações de página e métricas de tráfego são enviadas ao Vercel Analytics; nomes de rotas podem revelar o uso de um app de cessação do tabagismo.
 
 ### Autonomia — *Respeitar as decisões da pessoa*
 > A usuária tem controle total sobre si e sobre seus dados.
