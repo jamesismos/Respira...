@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed (2026-12-16)
+- SOS: o passo de dicas virou "Escolha uma ação para agora" (beber água, mudar de ambiente, andar), com frase de apoio
+- Next.js atualizado para a versão sem as falhas de segurança (build local volta a funcionar)
+
 ### Added
 - Initial project scaffold (Next.js 15 + TypeScript + TailwindCSS)
 - Design system: dark mode, Respira color palette, animations
