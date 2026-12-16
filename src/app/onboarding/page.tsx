@@ -158,7 +158,7 @@ export default function OnboardingPage() {
             <div className="flex flex-col items-center gap-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/icons/respira_app_icon.png"
+                src="/icons/logo-192.webp" width={192} height={192} decoding="async"
                 alt="Respira"
                 className="w-24 h-24 rounded-3xl shadow-xl shadow-[#38BDF8]/20"
               />

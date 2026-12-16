@@ -125,7 +125,7 @@ export default function HomePage() {
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/icons/respira_app_icon.png"
+            src="/icons/logo-192.webp" width={192} height={192} decoding="async"
             alt="Respira"
             className="w-10 h-10 rounded-2xl opacity-80"
           />

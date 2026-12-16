@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.json',
   icons: {
-    icon: '/icons/respira_app_icon.png',
+    icon: '/icons/icon-192.png',
     apple: '/icons/apple-180.png',
   },
   appleWebApp: {

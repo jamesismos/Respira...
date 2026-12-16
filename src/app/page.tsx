@@ -23,7 +23,7 @@ export default function RootPage() {
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/icons/respira_app_icon.png"
+        src="/icons/logo-192.webp" width={192} height={192} decoding="async"
         alt=""
         className="h-20 w-20 rounded-3xl"
       />
