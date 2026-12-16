@@ -164,7 +164,7 @@ export default function SOSPage() {
                     aria-pressed={selected}
                     onClick={() => setChosenTip(id)}
                     className={`glass-card p-4 min-h-[56px] flex items-center gap-4 text-left w-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8] ${
-                      selected ? 'border-[#34D399]/70 bg-[#34D399]/10' : 'active:bg-[#162230]'
+                      selected ? 'ring-2 ring-[#34D399] bg-[#34D399]/10' : 'active:bg-[#162230]'
                     }`}
                   >
                     <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#38BDF8]/20 to-[#34D399]/20 flex items-center justify-center shrink-0">
