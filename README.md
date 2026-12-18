@@ -1,40 +1,33 @@
+<p align="center"><img src="public/icons/icon-192.png" width="96" alt="Ícone do Respira"></p>
+
 # Respira
 
-**Uma vontade de cada vez.**
+**Uma vontade de cada vez.** Aplicativo gratuito para apoiar pessoas que desejam parar de fumar, com ferramentas de acompanhamento pessoal e apoio no momento da vontade.
 
-O Respira é um aplicativo gratuito, open source e local-first para apoiar quem quer parar de fumar. Foi criado por James Oliveira com foco no momento em que a vontade aparece: oferecer uma pausa prática, registrar gatilhos e acompanhar o progresso sem culpa.
+[Abrir o aplicativo](https://respirabr.vercel.app) · [Reportar um problema](https://github.com/jamesismos/Respira.../issues) · [Histórico de alterações](CHANGELOG.md)
 
-**Acesse o app:** [respirabr.vercel.app](https://respirabr.vercel.app)
+## O que você encontra
 
-## Funcionalidades
+- Contador desde o último cigarro, estimativas de economia e cigarros evitados.
+- SOS Vontade com respiração guiada e ações curtas.
+- Diário de gatilhos, humor e intensidade da vontade; registro de recaídas sem apagar o histórico.
+- Progresso, sequências, marcos, edição do perfil e backup/restauração em JSON.
+- Instalação como PWA, recursos offline conforme o cache e lembrete diário opcional.
+- Orientação para encontrar apoio profissional gratuito.
 
-- Contador de tempo desde o último cigarro.
-- Estimativa de dinheiro economizado e cigarros evitados.
-- SOS Vontade com respiração guiada, frases e ações curtas.
-- Diário de gatilhos, humor e intensidade da vontade.
-- Registro de recaídas sem apagar o histórico anterior.
-- Progresso, sequências e marcos.
-- Backup e restauração dos dados em JSON, com validação e migração de esquema.
-- Edição de todos os dados do perfil que afetam os cálculos e os gatilhos.
-- Links para apoio profissional gratuito pelo SUS, INCA e Secretaria de Saúde de Minas Gerais.
-- Lembrete diário opcional por notificação do navegador.
-- PWA instalável com cache de recursos e tela de contingência offline; o acesso a cada rota depende do cache disponível no navegador.
+## Tecnologias
 
-## Privacidade
+Next.js, React, TypeScript, Tailwind CSS, Serwist e Vitest. O aplicativo é local-first: o progresso é mantido no navegador.
 
-- Sem conta, backend de dados do usuário ou sincronização em nuvem.
-- O app não envia perfil, registros de tabagismo, gatilhos, recaídas, humor ou progresso para servidores.
-- O Vercel Web Analytics registra visualizações de páginas e métricas de tráfego, como páginas acessadas e origem do acesso; o painel também pode apresentar informações agregadas sobre navegador, sistema operacional e localização do visitante. Não há eventos personalizados configurados.
-- Como os caminhos das páginas podem revelar que a pessoa usa um app de cessação do tabagismo, o Analytics é uma exceção explícita à política anterior de ausência de rastreamento.
-- Os dados ficam no armazenamento local do navegador, vinculados ao perfil do navegador e à origem do site.
-- Limpar os dados do site ou trocar de domínio/navegador pode fazer os registros deixarem de aparecer. Exporte um backup JSON antes de trocar de endereço e importe-o no novo.
-- O backup é um arquivo local sob controle da usuária. Guarde-o em local privado.
+## Privacidade e limites
 
-## Notificações
+Não há conta, backend para dados de usuário ou sincronização em nuvem. Perfil, registros de tabagismo, gatilhos, recaídas, humor e progresso permanecem no armazenamento local. O Vercel Web Analytics é utilizado para métricas de navegação e pode registrar páginas acessadas, origem de acesso e informações agregadas do visitante; os caminhos podem indicar que a pessoa acessou uma ferramenta de cessação. Não há eventos personalizados configurados.
 
-As notificações são opcionais e exigem permissão explícita. O lembrete diário é verificado enquanto o Respira está aberto em segundo plano. Sem um servidor de push ou um app Android nativo, o navegador não garante a entrega de um lembrete agendado quando o aplicativo está totalmente fechado. O horário e a ativação são armazenados localmente.
+Exporte um backup antes de trocar de navegador, dispositivo ou domínio. Guarde o arquivo em local privado. Notificações são opcionais e dependem da permissão e do navegador; sem push remoto, não há garantia de lembrete com o aplicativo totalmente fechado. A disponibilidade offline também depende do cache.
 
-## Executar localmente
+**Respira não substitui acompanhamento profissional de saúde.** Consulte as orientações do [INCA](https://www.gov.br/inca/pt-br/assuntos/causas-e-prevencao-do-cancer/tabagismo/como-parar-de-fumar) e da [SES-MG](https://www.saude.mg.gov.br/vidasaudavel/tabagismo/).
+
+## Desenvolvimento local
 
 Requisitos: Node.js 24 ou versão compatível com Next.js.
 
@@ -43,7 +36,7 @@ npm ci
 npm run dev
 ```
 
-Verificações:
+Abra http://localhost:3000.
 
 ```bash
 npm run lint
@@ -52,31 +45,12 @@ npm test
 npm run build
 ```
 
-Abra http://localhost:3000. Para testar a instalação PWA e notificações em outro dispositivo, use uma origem HTTPS ou localhost e conceda permissão apenas se desejar.
+Testes automatizados cobrem cálculos, persistência e migração, datas, backup, SOS, onboarding e metadados PWA. Instalação, offline e notificações também precisam de validação em dispositivos reais.
 
-## Testes e qualidade
+## Manutenção
 
-A suíte automatizada cobre conversão de datas locais, cálculos de progresso, persistência e migração, registro de recaídas, onboarding, fluxo SOS, importação de backup e metadados básicos do PWA. O CI executa lint, TypeScript, testes e build.
+Projeto independente de James Oliveira. Sugestões e relatos de problemas são bem-vindos por meio das issues; não envie informações pessoais ou de saúde. O apoio ao projeto é opcional e está disponível nas configurações do app.
 
-A instalação e o comportamento offline ainda devem ser verificados em dispositivos reais antes de cada release; o suporte a notificações varia por navegador e sistema operacional.
+## Licença
 
-## Apoio profissional
-
-O Respira é um complemento, não um substituto de cuidado clínico. O SUS oferece tratamento para cessação do tabagismo. Consulte [Como parar de fumar — INCA](https://www.gov.br/inca/pt-br/assuntos/causas-e-prevencao-do-cancer/tabagismo/como-parar-de-fumar) ou, em Minas Gerais, [Tratamento do tabagismo — SES-MG](https://www.saude.mg.gov.br/vidasaudavel/tabagismo/). O Disque Saúde 136 pode orientar sobre o acesso ao tratamento.
-
-## Princípios do projeto
-
-- Sem culpa: uma recaída é um evento para aprender, não um fracasso.
-- Autonomia: a usuária decide o que registrar, exportar ou apagar.
-- Beneficência e não maleficência: nada de notificações invasivas ou pressão comercial.
-- Justiça: gratuito, sem paywall e com interface pensada para celular.
-
-O Respira não substitui acompanhamento profissional de saúde.
-
-## Código-fonte
-
-[GitHub — jamesismos/Respira...](https://github.com/jamesismos/Respira...)
-
-## Apoie o projeto
-
-Apoio opcional disponível apenas nas Configurações do aplicativo.
+O código está sob a [licença MIT](LICENSE).
