@@ -47,6 +47,12 @@ npm run build
 
 Testes automatizados cobrem cálculos, persistência e migração, datas, backup, SOS, onboarding e metadados PWA. Instalação, offline e notificações também precisam de validação em dispositivos reais.
 
+## Desenvolvimento assistido por IA
+
+Projeto independente conduzido por James Oliveira, com apoio de ferramentas de inteligência artificial para pesquisa, definição de requisitos, implementação, investigação de problemas e documentação. O processo envolve direcionamento humano, formulação de prompts, avaliação crítica das respostas, testes e revisão das soluções geradas.
+
+A utilização de IA é parte do método de desenvolvimento, não uma substituição da verificação técnica.
+
 ## Manutenção
 
 Projeto independente de James Oliveira. Sugestões e relatos de problemas são bem-vindos por meio das issues; não envie informações pessoais ou de saúde. O apoio ao projeto é opcional e está disponível nas configurações do app.
